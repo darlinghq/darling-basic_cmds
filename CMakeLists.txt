@@ -5,11 +5,9 @@ add_compile_options(
 )
 
 add_darling_executable(mesg mesg/mesg.c gen/mesg_vers.c)
-add_darling_executable(uudecode uudecode/uudecode.c uudecode/base64.c gen/uudecode_vers.c)
-add_darling_executable(uuencode uuencode/uuencode.c uuencode/base64.c gen/uuencode_vers.c)
 add_darling_executable(write write/write.c gen/write_vers.c)
 
-install(TARGETS mesg uudecode uuencode DESTINATION libexec/darling/usr/bin)
+install(TARGETS mesg DESTINATION libexec/darling/usr/bin)
 
 # TODO: Should have `tty` as the group
 install(TARGETS write
@@ -18,11 +16,7 @@ install(TARGETS write
 
 install(FILES
 	mesg/mesg.1
-	uudecode/uudecode.1
-	uuencode/uuencode.1
 	write/write.1
 
 	DESTINATION libexec/darling/usr/share/man/man1
 )
-
-install(FILES uuencode/uuencode.5 DESTINATION libexec/darling/usr/share/man/man5)
